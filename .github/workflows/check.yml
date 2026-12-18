@@ -1,4 +1,4 @@
-name: Cat Check
+name: Check
 on:
   workflow_call:
     inputs:
