@@ -13,7 +13,7 @@ on:
         required: true
     outputs:
       verdict:
-        value: ${{ jobs.check.output.verdict }}
+        value: ${{ jobs.check.outputs.verdict }}
 
 jobs:
   check:
@@ -29,7 +29,7 @@ jobs:
         run: |
           case "$ENVNAME" in dev|staging|prod) V=ok ;; *) V=bad-env ;; esac
           [ "${#KEY}" -ge 8 ] || V=bad-key
-          echo "verdict=$V" >> "GITHUB_OUTPUT"
+          echo "verdict=$V" >> "$GITHUB_OUTPUT"
           echo "Env $ENVNAME, retries $RETRIES, key length ${#KEY}" >> "GITHUB_STEP_SUMMARY"
       - run: echo "Key is $KEY"
       - if: steps.v.outputs.verdict != 'ok'
